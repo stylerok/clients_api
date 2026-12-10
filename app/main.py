@@ -267,3 +267,10 @@ def delete_order(
     db.commit()
 
     return None
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "ok",
+        "service": "Clients API"
+    }

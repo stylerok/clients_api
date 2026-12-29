@@ -42,6 +42,7 @@ clients_api/
 │   ├── test_auth.py
 │   ├── test_orders.py
 │   └── test_quality.py
+├── .env.example
 ├── .gitignore
 ├── demo.py
 ├── pytest.ini
@@ -52,13 +53,13 @@ clients_api/
 
 ## Environment Variables
 
-Create a `.env` file in the project root:
+Create a `.env` file by copying `.env.example`:
 
-```env
-DATABASE_URL=postgresql+psycopg2://USER:PASSWORD@localhost:5432/DATABASE_NAME
-TEST_DATABASE_URL=postgresql+psycopg2://USER:PASSWORD@localhost:5432/clients_test
-SECRET_KEY=YOUR_SECRET_KEY
+```powershell
+Copy-Item .env.example .env
 ```
+
+Replace the placeholder values in `.env` with your PostgreSQL credentials and secret key.
 
 Use a separate PostgreSQL database for testing.
 
@@ -149,7 +150,7 @@ DEMO COMPLETED SUCCESSFULLY
 
 - The test database must exist before running tests.
 - Tables are created automatically before each test and dropped afterward.
-- Never use the main application database as TEST_DATABASE_URL.
+- Never use the main application database as `TEST_DATABASE_URL`.
 
 ```powershell
 pytest -v
